@@ -17,6 +17,6 @@ public class MovementContextSprintAccelerationPatch : ModulePatch
     {
         if (!____player.Physical.Stamina.Exhausted) return;
 
-        __instance.PlayerAnimator_1.SetCharacterSprintSpeed(Mathf.Pow(Plugin.JogSpeed.Value + .145f, 3)); // These values felt good, they may not necessarily be the most accurate
+        __instance._playerAnimator.SetCharacterSprintSpeed(Mathf.Pow(Plugin.JogSpeed.Value + .145f, 3)); // These values felt good, they may not necessarily be the most accurate
     }
 }

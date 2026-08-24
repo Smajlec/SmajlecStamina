@@ -8,7 +8,7 @@ using SmajlecStamina.Patches;
 
 namespace SmajlecStamina;
 
-[BepInPlugin("com.smajlec.stamina", "SmajlecStamina", "1.3.0")]
+[BepInPlugin("com.smajlec.stamina", "SmajlecStamina", "1.4.0")]
 public class Plugin : BaseUnityPlugin
 {
     // Config
@@ -32,8 +32,8 @@ public class Plugin : BaseUnityPlugin
         LogSource = Logger;
 
         // Patches
-        new PlayerPhysicalInitPatch().Enable();
-        new PlayerPhysicalSprintPatch().Enable();
+        new PhysicalInitPatch().Enable();
+        new PhysicalSprintPatch().Enable();
         new MovementContextUpdateCharacterControllerSpeedLimitPatch().Enable();
         new MovementContextSprintAccelerationPatch().Enable();
         new PlayerInitPatch().Enable();
