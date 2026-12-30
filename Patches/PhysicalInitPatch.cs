@@ -1,5 +1,5 @@
 ﻿using System.Reflection;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace SmajlecStamina.Patches;
 

@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 using EFT.HealthSystem;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace SmajlecStamina.Patches;
 

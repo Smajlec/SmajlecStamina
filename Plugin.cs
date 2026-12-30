@@ -1,48 +1,31 @@
 ﻿using System;
 using System.Collections.Generic;
 using BepInEx;
+using BepInEx.Unity.IL2CPP;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using EFT;
 using SmajlecStamina.Patches;
 
 namespace SmajlecStamina;
 
-[BepInPlugin("com.smajlec.stamina", "SmajlecStamina", "1.4.0")]
-public class Plugin : BaseUnityPlugin
+[BepInPlugin("com.smajlec.stamina", "SmajlecStamina", "1.5.0")]
+public class Plugin : BasePlugin
 {
     // Config
     public static ConfigEntry<float> JogSpeed { get; set; }
     public static ConfigEntry<float> SprintDowntime { get; set; }
     public static ConfigEntry<bool> DisableFatigue { get; set; }
-    
+
     public static ConfigEntry<bool> JumpRequireStamina { get; set; }
     public static ConfigEntry<bool> VaultRequireStamina { get; set; }
-
-    // Plugin stuff
-    public static ManualLogSource LogSource;
 
     // Event related
     public static readonly Dictionary<Player, Action> ThresholdPassHandlers = new();
 
     // Unity Hooks
-    private void Awake()
+    public override void Load()
     {
-        // Logger
-        LogSource = Logger;
-
-        // Patches
-        new PhysicalInitPatch().Enable();
-        new PhysicalSprintPatch().Enable();
-        new MovementContextUpdateCharacterControllerSpeedLimitPatch().Enable();
-        new MovementContextSprintAccelerationPatch().Enable();
-        new PlayerInitPatch().Enable();
-        new PlayerDisposePatch().Enable();
-        new ActiveHealthControllerAddFatiguePatch().Enable();
-    }
-
-    private void Start()
-    {
+        // Config
         JogSpeed = Config.Bind("Main", "Jog Speed", .6f, new ConfigDescription("Running speed when stamina is depleted", new AcceptableValueRange<float>(.55f, 1f), new ConfigurationManagerAttributes
         {
             Order = 1000
@@ -55,7 +38,7 @@ public class Plugin : BaseUnityPlugin
         {
             Order = 998
         }));
-        
+
         JumpRequireStamina = Config.Bind("Require Stamina", "Jump", false, new ConfigDescription("Require green stamina for jumping", tags: new ConfigurationManagerAttributes
         {
             Order = 900
@@ -64,5 +47,14 @@ public class Plugin : BaseUnityPlugin
         {
             Order = 899
         }));
+
+        // Patches
+        new PhysicalInitPatch().Enable();
+        new PhysicalSprintPatch().Enable();
+        new MovementContextUpdateCharacterControllerSpeedLimitPatch().Enable();
+        new MovementContextSprintAccelerationPatch().Enable();
+        new PlayerInitPatch().Enable();
+        new PlayerDisposePatch().Enable();
+        new ActiveHealthControllerAddFatiguePatch().Enable();
     }
 }

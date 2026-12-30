@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 using EFT;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using UnityEngine;
 
 namespace SmajlecStamina.Patches;
@@ -13,10 +13,10 @@ public class MovementContextSprintAccelerationPatch : ModulePatch
     }
 
     [PatchPostfix]
-    private static void PatchPostfix(ref MovementContext __instance, Player ____player)
+    private static void PatchPostfix(ref MovementContext __instance)
     {
-        if (!____player.Physical.Stamina.Exhausted) return;
+        if (!__instance._player.Physical.Stamina.Exhausted) return;
 
-        __instance._playerAnimator.SetCharacterSprintSpeed(Mathf.Pow(Plugin.JogSpeed.Value + .145f, 3)); // These values felt good, they may not necessarily be the most accurate
+        __instance.PlayerAnimator.SetCharacterSprintSpeed(Mathf.Pow(Plugin.JogSpeed.Value + .145f, 3)); // These values felt good, they may not necessarily be the most accurate
     }
 }
